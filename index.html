@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Rustamov O'ktam — marketolog, marketing loyihalari rahbari. Natijalar, loyihalar, AI.">
+<meta property="og:title" content="Rustamov O'ktam — Marketolog">
+<meta property="og:image" content="photo.jpg">
+<title>Uktam Rustamov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a personal page a hiring manager scans in a minute
+   IDEA a precision instrument: every result is a reading on a scale, the marketer as the operator
+   PICTURE one long orange-needle growth scale (50 000 -> 300 000 in 3 months) across the screen, plus a live funnel
+   COLOUR aluminium #e9eaec ground, black ink, orange #ff4f00 pointer; night #141517
+   TYPE Geist 800 display + Geist text, Geist Mono for readouts
+   LAYOUT laptop: photo column left 38%, name + readouts right; scale full width below. phone: photo band, name, readouts, scale */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#0d0e10,#eef0f2);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#c9ccd1,#2e3136);--or:#ff4f00;--orsoft:light-dark(#ffe1d3,#3a1d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html[lang=ru] :is(.uz,.en),html[lang=uz] :is(.ru,.en),html[lang=en] :is(.ru,.uz){display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.03em;margin:0;font-weight:800}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:36em;margin:14px 0 0}
+p{margin:0}
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .wrap{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.02em;margin-right:auto}
+nav a.l{text-decoration:none;color:var(--mute);font-size:15px}
+nav a.l:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--mute);font:600 13px Geist,sans-serif;padding:8px 12px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:clamp(20px,4vw,56px);align-items:stretch}
+.ph{border-radius:22px;overflow:hidden;background:#b9c4cb;position:relative;min-height:420px}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;position:absolute;inset:0}
+.ph .tag{position:absolute;left:14px;bottom:14px;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 12px;font-size:13px;display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#2fd36b;box-shadow:0 0 0 3px color-mix(in srgb,#2fd36b 30%,transparent)}
+.htxt{display:flex;flex-direction:column;justify-content:center;padding-block:8px}
+.role{font-size:clamp(18px,1.8vw,22px);font-weight:600;margin-top:14px}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:28px}
+.rd{background:var(--panel);padding:16px}
+.rd b{display:block;font:700 clamp(26px,3vw,36px)/1.05 "Geist Mono",monospace;letter-spacing:-.03em}
+.rd b em{font-style:normal;color:var(--or)}
+.rd span{font-size:14px;color:var(--mute);display:block;margin-top:6px;line-height:1.35}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--ink);font-size:15px}
+.btn.p{background:var(--or);border-color:var(--or);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+/* scale */
+.scale{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.shead p{color:var(--mute);max-width:40em}
+.big{font:800 clamp(44px,7vw,88px)/1 "Geist Mono",monospace;letter-spacing:-.04em;color:var(--or);white-space:nowrap}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-family:"Geist Mono",monospace;font-size:13px;fill:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+/* sections */
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
+.sec-h p{color:var(--mute)}
+.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .n{font:700 34px/1 "Geist Mono",monospace;letter-spacing:-.03em}
+.card .n small{font-size:16px;color:var(--mute);font-weight:500}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:auto}
+.meter i{display:block;height:100%;background:var(--or);border-radius:99px}
+.card p{color:var(--mute);font-size:15px}
+.card h3{margin:0;font-size:18px;line-height:1.25}
+/* funnel */
+.fun{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;position:relative;margin-top:8px}
+.st{position:relative;padding:58px 10px 0;text-align:left;cursor:pointer;background:none;border:0;color:inherit;font:inherit}
+.st::before{content:"";position:absolute;top:22px;left:0;right:0;height:3px;background:var(--line)}
+.st::after{content:"";position:absolute;top:13px;left:10px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.st.on::after{background:var(--or);border-color:var(--or)}
+.st.on::before{background:var(--or)}
+.st b{display:block;font-size:16px}
+.st span{font-size:14px;color:var(--mute);display:block;margin-top:4px;line-height:1.35}
+.fdesc{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:14px;padding:18px 20px;min-height:84px}
+/* AI */
+.dark{background:#0d0e10;color:#eef0f2}
+.dark .lead,.dark .sec-h p{color:#9aa0a8}
+.ai{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
+.chat{background:#17191c;border:1px solid #2e3136;border-radius:20px;display:flex;flex-direction:column;min-height:460px;overflow:hidden}
+.chat .top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #2e3136;font-weight:600}
+.chat .top img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 15%}
+.log{flex:1;padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:420px}
+.msg{max-width:88%;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.5}
+.msg.u{align-self:flex-end;background:var(--or);color:#fff;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:#24272b;border-bottom-left-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px;border-top:1px solid #2e3136}
+.chip{background:none;border:1px solid #3a3e44;color:#eef0f2;border-radius:999px;padding:9px 14px;font:500 14px Geist,sans-serif;cursor:pointer;min-height:40px}
+.chip:hover{border-color:var(--or);color:#fff}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.mod{border:1px solid #2e3136;border-radius:16px;padding:16px;background:#141618}
+.mod b{display:block;font-size:16px;margin-bottom:4px}
+.mod span{font-size:14px;color:#9aa0a8;line-height:1.4;display:block}
+.mod .k{font:500 12px "Geist Mono",monospace;color:var(--or);margin-bottom:8px;display:block}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sk .bar{grid-column:1/-1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.sk .bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.sk.pro .bar i{background:var(--or)}
+.sk em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+/* exp */
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;border-top:2px solid var(--ink);padding-top:22px}
+.exp ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.facts{display:grid;gap:18px}
+.facts div b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+footer{background:var(--or);color:#fff}
+footer h2{color:#fff;font-size:clamp(34px,5vw,64px)}
+.fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.fc a{display:block;background:#fff;color:#0d0e10;border-radius:16px;padding:18px;text-decoration:none}
+.fc a b{display:block;font-size:13px;color:#5b5f66;font-weight:500}
+.fc a span{font:600 clamp(16px,1.7vw,20px) "Geist Mono",monospace;overflow-wrap:anywhere}
+.small{font-size:13px;opacity:.85;margin-top:22px}
+@media(max-width:900px){.ach{grid-template-columns:repeat(2,minmax(0,1fr))}.ai{grid-template-columns:minmax(0,1fr)}.fun{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.ph{min-height:0;aspect-ratio:4/4.2}.sec-h,.exp{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+@media(max-width:600px){.ach,.fc,.mods{grid-template-columns:minmax(0,1fr)}.fun{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:240px}}
+.pf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pf button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 16px;font:500 14px Geist,sans-serif;cursor:pointer;min-height:40px}
+.pf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pc .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pc h3{margin:0;font-size:18px;line-height:1.2}
+.pc .f{font:500 13px "Geist Mono",monospace;color:var(--mute);white-space:nowrap}
+.pc .c{font-size:13px;color:var(--or);font-weight:600}
+.pc p{font-size:15px;color:var(--mute)}
+.pc .r{font-size:14px;color:var(--ink);background:var(--orsoft);border-radius:10px;padding:8px 10px;margin-top:auto}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pg{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<nav><div class="wrap band" style="padding-block:0">
+  <div class="brand">Uktam Rustamov</div>
+  <a class="l" href="#results"><span class="ru">Результаты</span><span class="uz">Natijalar</span><span class="en">Results</span></a>
+  <a class="l" href="#projects"><span class="ru">Проекты</span><span class="uz">Loyihalar</span><span class="en">Projects</span></a>
+  <a class="l" href="#ai">AI</a>
+  <a class="l" href="#skills"><span class="ru">Навыки</span><span class="uz">Ko'nikmalar</span><span class="en">Skills</span></a>
+  <a class="l" href="#contact"><span class="ru">Контакты</span><span class="uz">Aloqa</span><span class="en">Contact</span></a>
+  <div class="lang" role="group" aria-label="Language"><button id="b-uz" aria-pressed="true">UZ</button><button id="b-ru" aria-pressed="false">RU</button><button id="b-en" aria-pressed="false">EN</button></div>
+</div></nav>
+
+<section class="band"><div class="wrap hero">
+  <div class="ph"><img src="photo.jpg" alt="Uktam Rustamov"><div class="tag"><i class="dot"></i><span class="ru">Открыт к предложениям</span><span class="uz">Takliflarga ochiqman</span><span class="en">Open to offers</span></div></div>
+  <div class="htxt">
+    <h1>Rustamov<br>O'ktam</h1>
+    <div class="role"><span class="ru">Маркетолог · руководитель маркетинговых проектов (Performance + контент)</span><span class="uz">Marketolog · marketing loyihalari rahbari (Performance + kontent)</span><span class="en">Marketer · Marketing project lead (Performance + content)</span></div>
+    <p class="lead"><span class="ru">Веду весь путь клиента: исследование, оффер, контент, реклама в Meta, заявки, колл-центр, оплата. Отчитываюсь цифрами и автоматизирую маркетинг с помощью AI.</span><span class="uz">Mijozning butun yo'lini boshqaraman: tadqiqot, offer, kontent, Meta reklama, zayavka, call-center, to'lov. Natijani raqamda beraman va marketingni AI bilan avtomatlashtiraman.</span><span class="en">I run the whole customer journey: research, offer, content, Meta ads, leads, call centre, payment. I report in numbers and automate marketing with AI.</span></p>
+    <div class="reads">
+      <div class="rd"><b>×6</b><span class="ru">рост аудитории за 3 месяца</span><span class="uz">3 oyda auditoriya o'sishi</span><span class="en">audience growth in 3 months</span></div>
+      <div class="rd"><b>350<em>%</em></b><span class="ru">ROI рекламы</span><span class="uz">reklama ROI</span><span class="en">ad ROI</span></div>
+      <div class="rd"><b>$8.85</b><span class="ru">стоимость заявки</span><span class="uz">bitta lid narxi</span><span class="en">cost per lead</span></div>
+      <div class="rd"><b>25+</b><span class="ru">проектов за ~4 года</span><span class="uz">~4 yilda loyiha</span><span class="en">projects in ~4 years</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn p" href="https://t.me/rustamov_oktam9">Telegram @rustamov_oktam9</a>
+      <a class="btn" href="#ai"><span class="ru">Спросить AI обо мне</span><span class="uz">AI'dan men haqimda so'rang</span><span class="en">Ask AI about me</span></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap scale">
+  <div class="shead">
+    <div><h2><span class="ru">50 000 → 300 000 подписчиков за 3 месяца</span><span class="uz">3 oyda 50 000 → 300 000 obunachi</span><span class="en">50,000 → 300,000 followers in 3 months</span></h2>
+    <p><span class="ru">Instagram проекта в сфере образования. Reels-стратегия, ежедневный контент, сценарии и продакшн под моим руководством.</span><span class="uz">Ta'lim loyihasining Instagram'i. Reels strategiyasi, har kungi kontent, ssenariy va prodakshn mening boshqaruvimda.</span><span class="en">Instagram of an education project. Reels strategy, daily content, scripts and production under my lead.</span></p></div>
+    <div class="big mono">×6</div>
+  </div>
+  <div class="fig" id="gfig"><svg id="g" role="img" aria-label="Growth from 50 000 to 300 000 in 3 months"></svg></div>
+  <p class="note"><span class="ru">Отмечены начальная и конечная точки; линия между ними показывает направление роста.</span><span class="uz">Boshlang'ich va yakuniy nuqtalar belgilangan; oradagi chiziq o'sish yo'nalishini ko'rsatadi.</span><span class="en">Start and end points are marked; the line between them shows the direction of growth.</span></p>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+  <div class="sec-h"><h2><span class="ru">Результаты в цифрах</span><span class="uz">Raqamlardagi natijalar</span><span class="en">Results in numbers</span></h2><p><span class="ru">Каждая цифра из реальных проектов.</span><span class="uz">Har bir raqam real loyihalardan.</span><span class="en">Every figure comes from real projects.</span></p></div>
+  <div class="ach">
+    <div class="card"><div class="n">3× <small><span class="ru">дешевле плана</span><span class="uz">rejadan arzon</span><span class="en">cheaper than plan</span></small></div><h3><span class="ru">200+ учеников для частной школы</span><span class="uz">Xususiy maktabga 200+ o'quvchi</span><span class="en">200+ students for a private school</span></h3><p><span class="ru">Менее $10 000 вместо ожидаемых $30 000: VSL, Meta Ads и скрипты для колл-центра.</span><span class="uz">Kutilgan $30 000 o'rniga $10 000 dan kam: VSL, Meta Ads va call-center skriptlari.</span><span class="en">Under $10,000 instead of the expected $30,000: VSL, Meta Ads and call-centre scripts.</span></p><div class="meter"><i style="width:33%"></i></div></div>
+    <div class="card"><div class="n">$10 000</div><h3><span class="ru">Выручка с одной кампании</span><span class="uz">Bitta kampaniyadan daromad</span><span class="en">Revenue from one campaign</span></h3><p><span class="ru">ROI рекламы до 350%.</span><span class="uz">Reklama ROI 350% gacha.</span><span class="en">Ad ROI up to 350%.</span></p><div class="meter"><i style="width:78%"></i></div></div>
+    <div class="card"><div class="n">428 <small><span class="ru">лидов / мес</span><span class="uz">lid / oy</span><span class="en">leads / month</span></small></div><h3><span class="ru">Заявка по $8.85</span><span class="uz">Lid narxi $8.85</span><span class="en">Leads at $8.85</span></h3><p><span class="ru">Бюджет $4 237 за месяц, контроль качества заявок в CRM.</span><span class="uz">Oylik byudjet $4 237, lidlar sifati CRM'da nazoratda.</span><span class="en">Monthly budget $4,237, lead quality tracked in CRM.</span></p><div class="meter"><i style="width:60%"></i></div></div>
+    <div class="card"><div class="n">0 → 6 000+</div><h3><span class="ru">Новый аккаунт за 2 месяца</span><span class="uz">Yangi akkaunt 2 oyda</span><span class="en">New account in 2 months</span></h3><p><span class="ru">Один Reels принёс ~5 000 подписчиков и 500 000 охвата.</span><span class="uz">Bitta Reels ~5 000 obunachi va 500 000 qamrov olib keldi.</span><span class="en">One Reel brought ~5,000 followers and 500,000 reach.</span></p><div class="meter"><i style="width:83%"></i></div></div>
+    <div class="card"><div class="n">25+</div><h3><span class="ru">Проектов в образовании и услугах</span><span class="uz">Ta'lim va xizmat loyihalari</span><span class="en">Projects in education and services</span></h3><p><span class="ru">Учебные центры, частные школы, детский сад, SAT, обучение за рубежом, личные бренды преподавателей.</span><span class="uz">O'quv markazlari, xususiy maktablar, bog'cha, SAT, xorijda ta'lim, o'qituvchilar shaxsiy brendi.</span><span class="en">Learning centres, private schools, a kindergarten, SAT, study abroad, teachers' personal brands.</span></p><div class="meter"><i style="width:100%"></i></div></div>
+    <div class="card"><div class="n">1 <small><span class="ru">платформа</span><span class="uz">platforma</span><span class="en">platform</span></small></div><h3><span class="ru">Внутренняя система агентства, написанная с AI</span><span class="uz">Agentlikning AI bilan yozilgan ichki tizimi</span><span class="en">The agency's internal system, built with AI</span></h3><p><span class="ru">CRM, контент-план, отчёты клиентам, Telegram-боты. Команда работает в ней каждый день.</span><span class="uz">CRM, kontent reja, mijoz hisobotlari, Telegram botlar. Jamoa har kuni shu tizimda ishlaydi.</span><span class="en">CRM, content plan, client reports, Telegram bots. The team uses it every day.</span></p><div class="meter"><i style="width:100%"></i></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="projects" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2><span class="ru">Проекты, над которыми я работал</span><span class="uz">Men ishlagan loyihalar</span><span class="en">Projects I have worked on</span></h2><p><span class="ru">Учебные центры, школы и личные бренды преподавателей. Подписчики указаны по Instagram проекта.</span><span class="uz">O'quv markazlari, maktablar va o'qituvchilar shaxsiy brendlari. Obunachilar loyihaning Instagram'i bo'yicha.</span><span class="en">Learning centres, schools and teachers' personal brands. Follower counts are the project's Instagram.</span></p></div>
+  <div class="pf" id="pf"></div>
+  <div class="pg" id="pg"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2><span class="ru">Весь путь клиента в одних руках</span><span class="uz">Mijozning butun yo'li bir qo'lda</span><span class="en">The whole customer journey in one pair of hands</span></h2><p><span class="ru">Нажмите на этап, чтобы увидеть, что я делаю на нём.</span><span class="uz">Bosqichni bosing, unda nima qilishimni ko'rasiz.</span><span class="en">Tap a stage to see what I do there.</span></p></div>
+  <div class="fun" id="fun"></div>
+  <div class="fdesc" id="fdesc"></div>
+</div></section>
+
+<section class="band dark" id="ai"><div class="wrap">
+  <div class="sec-h"><h2><span class="ru">AI — мой рабочий инструмент</span><span class="uz">AI — mening ish qurolim</span><span class="en">AI is my working tool</span></h2><p><span class="ru">Пишу код вместе с AI, собираю ассистентов в духе «Jarvis» и автоматизирую рутину команды. Эту страницу я тоже сделал с AI.</span><span class="uz">AI bilan birga kod yozaman, «Jarvis» uslubidagi yordamchilar yarataman va jamoa rutinasini avtomatlashtiraman. Bu sahifani ham AI bilan yasadim.</span><span class="en">I write code together with AI, build Jarvis-style assistants and automate the team's routine. I built this page with AI too.</span></p></div>
+  <div class="ai">
+    <div class="chat">
+      <div class="top"><img src="photo.jpg" alt=""><span><span class="ru">Ассистент Уктама</span><span class="uz">O'ktamning yordamchisi</span><span class="en">Uktam's assistant</span></span></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="mods" id="mods"></div>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-h"><h2><span class="ru">Навыки и уровень</span><span class="uz">Ko'nikmalar va daraja</span><span class="en">Skills and level</span></h2><p><span class="ru">Оранжевым отмечено то, в чём я сильнее всего: контент и управление.</span><span class="uz">To'q sariq rangda eng kuchli tomonlarim: kontent va boshqaruv.</span><span class="en">Orange marks my strongest areas: content and management.</span></p></div>
+  <div class="skills" id="sk"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap exp">
+  <div class="facts">
+    <div><b><span class="ru">Опыт</span><span class="uz">Tajriba</span><span class="en">Experience</span></b><span class="ru">Маркетинговое агентство, Ташкент<br>январь 2023 — сейчас</span><span class="uz">Marketing agentligi, Toshkent<br>2023-yil yanvar — hozir</span><span class="en">Marketing agency, Tashkent<br>January 2023 — present</span></div>
+    <div><b><span class="ru">Образование</span><span class="uz">Ma'lumot</span><span class="en">Education</span></b><span class="ru">ТГТУ им. Ислама Каримова, механический факультет, 2025</span><span class="uz">Islom Karimov nomidagi TDTU, Mexanika fakulteti, 2025</span><span class="en">Islam Karimov Tashkent State Technical University, Faculty of Mechanics, 2025</span></div>
+    <div><b><span class="ru">Языки</span><span class="uz">Tillar</span><span class="en">Languages</span></b><span class="ru">Узбекский — родной · Русский — B2 · Английский — A1</span><span class="uz">O'zbek — ona tili · Rus — B2 · Ingliz — A1</span><span class="en">Uzbek — native · Russian — B2 · English — A1</span></div>
+  </div>
+  <div>
+    <h2 style="font-size:26px"><span class="ru">Руководитель маркетинговых проектов</span><span class="uz">Marketing loyihalari rahbari</span><span class="en">Marketing project lead</span></h2>
+    <ul class="ru">
+      <li>Маркетинговая стратегия, воронка и план запуска для каждого клиента.</li>
+      <li>CustDev и анализ конкурентов, упаковка офферов.</li>
+      <li>Контент-стратегия, рубрики и контент-планы; сценарии Reels, VSL и прогревов на узбекском и русском.</li>
+      <li>Запуск и оптимизация рекламы в Meta Ads: креативы, A/B-тесты, бюджет, CPL.</li>
+      <li>Контроль качества лидов в CRM, скрипты продаж, работа с колл-центром над конверсией в оплату.</li>
+      <li>Управление командой: ТЗ для операторов, монтажёров и дизайнеров, контроль сроков и качества.</li>
+      <li>Ежемесячные отчёты для собственников: CPL, конверсия, CAC, ROMI.</li>
+    </ul>
+    <ul class="uz">
+      <li>Har bir mijoz uchun marketing strategiyasi, voronka va zapusk rejasi.</li>
+      <li>CustDev va raqobatchilar tahlili, offerlarni qadoqlash.</li>
+      <li>Kontent strategiya, rubrikalar va kontent rejalar; o'zbek va rus tilida Reels, VSL va progrev ssenariylari.</li>
+      <li>Meta Ads reklamasini ishga tushirish va optimallashtirish: kreativ, A/B test, byudjet, CPL.</li>
+      <li>CRM'da lidlar sifatini nazorat qilish, sotuv skriptlari, call-center bilan to'lovga konversiya ustida ishlash.</li>
+      <li>Jamoani boshqarish: operator, montajchi va dizaynerlarga texnik topshiriq, muddat va sifat nazorati.</li>
+      <li>Asoschilarga oylik hisobot: CPL, konversiya, CAC, ROMI.</li>
+    </ul>
+    <ul class="en">
+      <li>Marketing strategy, funnel and launch plan for every client.</li>
+      <li>CustDev and competitor analysis, offer packaging.</li>
+      <li>Content strategy, rubrics and content plans; Reels, VSL and warm-up scripts in Uzbek and Russian.</li>
+      <li>Launching and optimising Meta Ads: creatives, A/B tests, budget, CPL.</li>
+      <li>Lead quality control in CRM, sales scripts, working with the call centre on conversion to payment.</li>
+      <li>Team management: briefs for camera operators, editors and designers, deadline and quality control.</li>
+      <li>Monthly reports for owners: CPL, conversion, CAC, ROMI.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2><span class="ru">Давайте поговорим</span><span class="uz">Keling, gaplashamiz</span><span class="en">Let's talk</span></h2>
+  <div class="fc">
+    <a href="https://t.me/rustamov_oktam9"><b>Telegram</b><span>@rustamov_oktam9</span></a>
+    <a href="tel:+998903344129"><b><span class="ru">Телефон</span><span class="uz">Telefon</span><span class="en">Phone</span></b><span>+998 90 334-41-29</span></a>
+    <a href="mailto:uktam.rus99@icloud.com"><b>E-mail</b><span>uktam.rus99@icloud.com</span></a>
+  </div>
+  <p class="small">© 2026 Rustamov O'ktam · <span class="ru">Ташкент</span><span class="uz">Toshkent</span><span class="en">Tashkent</span></p>
+</div></footer>
+
+<script>
+{
+const L=()=>{const l=document.documentElement.lang;return l==='ru'||l==='en'?l:'uz'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=o=>o[L()];
+
+const ST=[
+ {uz:['Tadqiqot','CustDev, raqobatchilar'],ru:['Исследование','CustDev, конкуренты'],en:['Research','CustDev, competitors'],d:{uz:"Mijozlar bilan intervyu va raqobatchilar tahlili: auditoriyaning og'rig'i, nega boshqani tanlashadi, qanday so'zlarni ishlatishadi.",ru:'Интервью с клиентами и анализ конкурентов: что болит у аудитории, почему выбирают других, какие слова они используют.',en:'Customer interviews and competitor analysis: what hurts the audience, why they choose others, which words they use.'}},
+ {uz:['Offer','mahsulotni qadoqlash'],ru:['Оффер','упаковка продукта'],en:['Offer','product packaging'],d:{uz:'Zayavka qoldirishga arziydigan taklif: natija, kafolat, raqobatchilardan farq.',ru:'Формулирую предложение, ради которого оставляют заявку: результат, гарантии, отличия от конкурентов.',en:'An offer worth leaving a request for: the result, guarantees, what sets it apart from competitors.'}},
+ {uz:['Kontent','Reels, VSL, progrev'],ru:['Контент','Reels, VSL, прогревы'],en:['Content','Reels, VSL, warm-ups'],d:{uz:"Rubrikalar, kontent reja va o'zbek-rus tilidagi ssenariylar. Eng kuchli tomonim: g'oyadan tayyor videogacha.",ru:'Рубрики, контент-план и сценарии на узбекском и русском. Моя сильнейшая зона: от идеи до готового ролика.',en:'Rubrics, content plan and scripts in Uzbek and Russian. My strongest area: from idea to finished video.'}},
+ {uz:['Prodakshn','operator, montaj'],ru:['Продакшн','операторы, монтаж'],en:['Production','camera, editing'],d:{uz:"Operator, montajchi va dizaynerlarga texnik topshiriq, sifat standarti, muddat nazorati. Jamoa tizim bo'yicha ishlaydi.",ru:'ТЗ для операторов, монтажёров и дизайнеров, стандарты качества, контроль сроков. Команда работает по системе.',en:'Briefs for camera operators, editors and designers, quality standards, deadline control. The team works to a system.'}},
+ {uz:['Reklama','Meta Ads'],ru:['Реклама','Meta Ads'],en:['Ads','Meta Ads'],d:{uz:"Kreativlar, auditoriya va offer bo'yicha A/B test, byudjet boshqaruvi. Lid narxini ushlab, ishlayotganini kengaytiraman.",ru:'Креативы, A/B-тесты аудиторий и офферов, управление бюджетом. Держу стоимость заявки и масштабирую то, что работает.',en:'Creatives, A/B tests of audiences and offers, budget management. I hold the cost per lead and scale what works.'}},
+ {uz:['CRM','lidlar sifati'],ru:['CRM','качество заявок'],en:['CRM','lead quality'],d:{uz:"Har bir lid CRM'da: qayerdan keldi, qo'ng'iroq bo'ldimi, nega rad etdi. Shunda lid emas, pul ko'rinadi.",ru:'Каждая заявка в CRM: откуда пришла, дозвонились ли, почему отказ. Так видно не лиды, а деньги.',en:'Every lead in CRM: where it came from, whether it was reached, why it refused. That way you see money, not just leads.'}},
+ {uz:['Sotuv','skript, hisobot'],ru:['Продажа','скрипты, отчёт'],en:['Sale','scripts, report'],d:{uz:'Call-center uchun skriptlar va asoschiga oylik hisobot: CPL, konversiya, CAC, ROMI.',ru:'Скрипты для колл-центра и ежемесячный отчёт собственнику: CPL, конверсия, CAC, ROMI.',en:'Call-centre scripts and a monthly report to the owner: CPL, conversion, CAC, ROMI.'}}
+];
+let cur=2;
+const fun=document.getElementById('fun'),fd=document.getElementById('fdesc');
+const drawFun=()=>{fun.innerHTML=ST.map((s,i)=>`<button class="st${i<=cur?' on':''}" data-i="${i}" aria-pressed="${i===cur}"><b>${esc(t(s)[0])}</b><span>${esc(t(s)[1])}</span></button>`).join('');fd.textContent=t(ST[cur].d);};
+fun.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;cur=+b.dataset.i;drawFun();});
+
+const MOD=[
+ {k:'CRM',uz:["Mijozlar CRM'i","Meta formalar va Google Sheets'dan lidlar, statuslar, rad sabablari"],ru:['CRM для клиентов','лиды из Meta-форм и Google Sheets, статусы, причины отказов'],en:['Client CRM','leads from Meta forms and Google Sheets, statuses, refusal reasons']},
+ {k:'BOT',uz:['Jamoa Telegram boti','har tongda har bir xodimga vazifalar'],ru:['Telegram-бот команды','каждое утро задачи каждому сотруднику'],en:['Team Telegram bot','every morning, tasks to each team member']},
+ {k:'AUTO',uz:['AI bilan avtopost','AI videoga post yozadi, inson tasdiqlaydi, bot joylaydi'],ru:['Автопостинг с AI','AI пишет пост к видео, человек утверждает, бот публикует'],en:['AI autoposting','AI writes the post for a video, a person approves, the bot publishes']},
+ {k:'REPORT',uz:['Mijoz hisobotlari','CPL, ROMI va yetishmayotgan raqamlar, havola va taqdimot'],ru:['Отчёты клиентам','CPL, ROMI и недостающие цифры, ссылка и презентация'],en:['Client reports','CPL, ROMI and missing figures, a link and a deck']},
+ {k:'ADS',uz:['Reklama tahlili',"har kungi Meta statistikasi va Telegram'da tavsiyalar"],ru:['Анализ рекламы','ежедневная статистика Meta и рекомендации в Telegram'],en:['Ad analytics','daily Meta stats and recommendations in Telegram']},
+ {k:'TZ',uz:['Dizaynerga TZ',"imlo tekshiruvi va 18:00 dan keyin avtomatik yuborish"],ru:['ТЗ дизайнеру','проверка орфографии и автоотправка после 18:00'],en:['Designer briefs','spell-check and automatic sending after 18:00']}
+];
+const drawMods=()=>{document.getElementById('mods').innerHTML=MOD.map(m=>`<div class="mod"><span class="k">${m.k}</span><b>${esc(t(m)[0])}</b><span>${esc(t(m)[1])}</span></div>`).join('');};
+
+const QA=[
+ {q:{uz:'Eng kuchli tomoningiz nima?',ru:'Чем вы сильнее всего?',en:'What are you strongest at?'},a:{uz:"Kontent va boshqaruv. Butun jarayonni quraman: g'oya, ssenariy, syomka, montaj, reklama, lid, sotuv va buni qiladigan jamoani boshqaraman.",ru:'Контент и управление. Я выстраиваю весь процесс: идея, сценарий, съёмка, монтаж, реклама, заявки, продажа, и веду команду, которая это делает.',en:'Content and management. I build the whole process: idea, script, shoot, edit, ads, leads, sale, and I lead the team that does it.'}},
+ {q:{uz:'Eng yaxshi natijangiz?',ru:'Лучший результат?',en:'Your best result?'},a:{uz:"Xususiy maktab 200 o'quvchi uchun taxminan $30 000 kerak deb hisoblagan. Biz 200+ o'quvchini $10 000 dan kam xarajatga yig'dik, ya'ni 3 baravar arzon.",ru:'Частная школа ждала 200 учеников при бюджете около $30 000. Мы набрали 200+ меньше чем за $10 000, то есть в 3 раза дешевле.',en:'A private school expected to need about $30,000 for 200 students. We enrolled 200+ for under $10,000, three times cheaper.'}},
+ {q:{uz:"AI'ni qanday ishlatasiz?",ru:'Как вы используете AI?',en:'How do you use AI?'},a:{uz:"AI bilan kod yozaman: agentlikning ichki platformasi (CRM, botlar, hisobotlar, avtopost) shunday qilingan. AI post va ssenariy qoralamalarini yozadi, men tekshirib tasdiqlayman.",ru:'Пишу с AI код: внутренняя платформа агентства (CRM, боты, отчёты, автопостинг) сделана так. AI пишет черновики постов и сценариев, а я проверяю и утверждаю.',en:"I write code with AI: the agency's internal platform (CRM, bots, reports, autoposting) was built that way. AI drafts posts and scripts; I review and approve them."}},
+ {q:{uz:'Qanday jamoani boshqargansiz?',ru:'Какой командой руководили?',en:'What team have you led?'},a:{uz:"Ssenariynavislar, operatorlar, montajchilar va dizaynerlar. Ularga texnik topshiriq yozaman, sifat standartini belgilayman va muddatni nazorat qilaman.",ru:'Сценаристы, операторы, монтажёры и дизайнеры. Пишу им ТЗ, ставлю стандарты качества и слежу за сроками.',en:'Scriptwriters, camera operators, editors and designers. I write their briefs, set quality standards and keep deadlines.'}},
+ {q:{uz:"Qaysi ko'rsatkichlarni hisoblaysiz?",ru:'Какие метрики считаете?',en:'Which metrics do you track?'},a:{uz:"CPL, qo'ng'iroq va to'lovga konversiya, CAC va ROMI. Eng yaxshi CPL — oyiga 428 lidda $8.85; reklama ROI — 350% gacha.",ru:'CPL, конверсию в дозвон и оплату, CAC и ROMI. Лучший CPL — $8.85 при 428 заявках в месяц; ROI рекламы — до 350%.',en:'CPL, conversion to call and payment, CAC and ROMI. Best CPL: $8.85 at 428 leads a month; ad ROI up to 350%.'}},
+ {q:{uz:"Qanday bog'lansa bo'ladi?",ru:'Как связаться?',en:'How can I reach you?'},a:{uz:'Eng tezi Telegram: @rustamov_oktam9. Telefon: +998 90 334-41-29.',ru:'Быстрее всего в Telegram: @rustamov_oktam9. Телефон: +998 90 334-41-29.',en:'Fastest on Telegram: @rustamov_oktam9. Phone: +998 90 334-41-29.'}}
+];
+const log=document.getElementById('log'),chips=document.getElementById('chips');
+let hist=[0,1],busy=false;
+const addMsg=(cls,txt,anim)=>{const d=document.createElement('div');d.className='msg '+cls;log.appendChild(d);
+ if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){d.textContent=txt;log.scrollTop=log.scrollHeight;return Promise.resolve();}
+ return new Promise(r=>{let i=0;const step=()=>{i+=3;d.textContent=txt.slice(0,i);log.scrollTop=log.scrollHeight;if(i<txt.length)setTimeout(step,14);else r();};step();});};
+const FIRST={uz:"Assalomu alaykum! Men O'ktamning yordamchisiman. Pastdan savol tanlang, uning tajribasi haqida aytib beraman.",ru:'Здравствуйте! Я ассистент Уктама. Выберите вопрос ниже, и я расскажу о его опыте.',en:"Hi! I'm Uktam's assistant. Pick a question below and I'll tell you about his experience."};
+const drawChat=()=>{log.innerHTML='';addMsg('a',t(FIRST));hist.forEach(i=>{addMsg('u',t(QA[i].q));addMsg('a',t(QA[i].a));});
+ chips.innerHTML=QA.map((x,i)=>`<button class="chip" data-i="${i}">${esc(t(x.q))}</button>`).join('');};
+chips.addEventListener('click',async e=>{const b=e.target.closest('.chip');if(!b||busy)return;busy=true;const i=+b.dataset.i;hist.push(i);addMsg('u',t(QA[i].q));await new Promise(r=>setTimeout(r,350));await addMsg('a',t(QA[i].a),true);busy=false;});
+
+const SK=[[{uz:'Kontent-marketing',ru:'Контент-маркетинг',en:'Content marketing'},95,1],[{uz:'Reels va VSL ssenariylari',ru:'Сценарии Reels и VSL',en:'Reels and VSL scripts'},95,1],[{uz:'Jamoani boshqarish',ru:'Управление командой',en:'Team management'},90,1],[{uz:'Loyiha boshqaruvi',ru:'Управление проектами',en:'Project management'},90,1],[{uz:'Marketing strategiyasi',ru:'Маркетинговая стратегия',en:'Marketing strategy'},88,1],[{uz:'AI bilan ishlash va kod',ru:'Работа с AI и код с AI',en:'AI tools and AI-assisted coding'},92,1],[{uz:'Meta Ads, target',ru:'Meta Ads, таргетинг',en:'Meta Ads, targeting'},72,0],[{uz:'Voronka va offerlar',ru:'Воронки и офферы',en:'Funnels and offers'},75,0],[{uz:"CRM va sotuv bo'limi",ru:'CRM и отдел продаж',en:'CRM and sales team'},74,0],[{uz:'CustDev',ru:'CustDev',en:'CustDev'},72,0],[{uz:'Analitika: CPL, CAC, ROMI',ru:'Аналитика: CPL, CAC, ROMI',en:'Analytics: CPL, CAC, ROMI'},70,0],[{uz:'Brending, saytlar',ru:'Брендинг, сайты',en:'Branding, websites'},58,0]];
+const LV={uz:['professional','yuqori',"o'rta"],ru:['продвинутый','выше среднего','средний'],en:['advanced','upper intermediate','intermediate']};
+const lv=p=>LV[L()][p>=85?0:p>=65?1:2];
+const drawSk=()=>{document.getElementById('sk').innerHTML=SK.map(s=>`<div class="sk${s[2]?' pro':''}"><span>${esc(t(s[0]))}</span><em>${lv(s[1])}</em><div class="bar"><i style="width:${s[1]}%"></i></div></div>`).join('');};
+
+const s=document.getElementById('g');
+const MON={uz:['Start','1 oy','2 oy','3 oy'],ru:['Старт','1 мес','2 мес','3 мес'],en:['Start','Month 1','Month 2','Month 3']};
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const m={l:8,r:W<520?70:110,t:40,b:34};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const y=v=>m.t+ih-(v/320000)*ih,x=f=>m.l+f*iw;
+ const pts=[];for(let k=0;k<=60;k++){const f=k/60;const v=50000+250000*(f**1.6);pts.push([x(f),y(v)]);}
+ const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ const area=line+` L${x(1)} ${y(0)} L${x(0)} ${y(0)} Z`;
+ let ticks='';const months=MON[L()];
+ for(let i=0;i<=12;i++){const X=x(i/12),big=i%4===0;ticks+=`<line x1="${X}" x2="${X}" y1="${y(0)}" y2="${y(0)+(big?12:6)}" stroke="var(--ink)" stroke-width="${big?2:1}"/>`;if(big)ticks+=`<text x="${X}" y="${y(0)+28}" text-anchor="${i===0?'start':i===12?'end':'middle'}">${months[i/4]}</text>`;}
+ let grid='';[100000,200000,300000].forEach(v=>{grid+=`<line x1="${m.l}" x2="${x(1)}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${m.l}" y="${y(v)-6}">${v/1000}k</text>`;});
+ s.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f00" stop-opacity=".28"/><stop offset="1" stop-color="#ff4f00" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#ga)"/><path d="${line}" fill="none" stroke="#ff4f00" stroke-width="4" stroke-linecap="round"/><line x1="${m.l}" x2="${x(1)}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-width="2"/>${ticks}
+ <circle cx="${x(0)}" cy="${y(50000)}" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><text x="${x(0)+12}" y="${y(50000)-12}" style="fill:var(--ink);font-weight:500">50 000</text>
+ <line x1="${x(1)}" x2="${x(1)}" y1="${y(300000)}" y2="${y(0)}" stroke="#ff4f00" stroke-width="2"/><circle cx="${x(1)}" cy="${y(300000)}" r="9" fill="#ff4f00"/><text x="${x(1)+14}" y="${y(300000)+5}" style="fill:var(--ink);font-weight:700;font-size:${W<520?14:18}px">300 000</text>`;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+
+const CAT={all:{uz:'Hammasi',ru:'Все',en:'All'},sch:{uz:'Maktab va bog\'cha',ru:'Школы и сад',en:'Schools'},mat:{uz:'Matematika va sertifikat',ru:'Математика и сертификат',en:'Maths & certificates'},sat:{uz:'SAT, til, xorij',ru:'SAT, языки, зарубеж',en:'SAT, languages, abroad'},oth:{uz:'Boshqa',ru:'Другое',en:'Other'}};
+const P=[
+ ['Fair School','sch','2.2K',{uz:"Prezident maktabiga tayyorlov, liderlar maktabi. Kontent strategiya, oylik kontent reja, Reels va VSL ssenariylari, Meta reklama, operator uchun sotuv skripti.",ru:'Подготовка в Президентскую школу. Контент-стратегия, ежемесячные контент-планы, сценарии Reels и VSL, реклама в Meta, скрипт продаж для операторов.',en:'Presidential school prep. Content strategy, monthly content plans, Reels and VSL scripts, Meta ads, sales script for operators.'},{uz:"200+ o'quvchi, rejadan 3 baravar arzon",ru:'200+ учеников, в 3 раза дешевле плана',en:'200+ students, 3× cheaper than planned'}],
+ ['Fair Kids','sch','0.4K',{uz:"Bog'cha, 1,5–6 yosh. Sayt brifi, kontent rubrikalari, rus tilidagi kontent, AI videolar va karusellar.",ru:'Детский сад, 1,5–6 лет. Бриф сайта, рубрики, контент на русском, AI-видео и карусели.',en:'Kindergarten, ages 1.5–6. Website brief, content rubrics, Russian-language content, AI videos and carousels.'}],
+ ['Algoritm','sch','14.1K',{uz:"Prezident maktablariga tayyorlov, 4 filial. To'liq brendbook, filiallar uchun reklama ssenariylari, kontent, sayt va lidlar nazorati.",ru:'Подготовка в Президентские школы, 4 филиала. Полный брендбук, рекламные сценарии для филиалов, контент, сайт и контроль лидов.',en:'Presidential school prep, 4 branches. Full brand book, ad scripts per branch, content, website and lead tracking.'}],
+ ['Yuksal (PMTESTS)','sch','6.8K',{uz:"Yangi ta'lim platformasi. Brendbook, Reels ssenariylari, katta sotuv vebinari, sotuv skriptlari, bozorga olib chiqish.",ru:'Новая образовательная платформа. Брендбук, сценарии Reels, большой продающий вебинар, скрипты продаж, вывод на рынок.',en:'New education platform. Brand book, Reels scripts, a large sales webinar, sales scripts, market launch.'}],
+ ['Top School','sch','12.4K',{uz:"Bolalar o'quv markazi, 5–15 yosh. Maktabga tayyorlov offeri: auditoriya og'riqlari, yechimlar, narx va bonuslar.",ru:'Детский учебный центр, 5–15 лет. Оффер подготовки к школе: боли аудитории, решения, цены и бонусы.',en:"Children's learning centre, ages 5–15. School-prep offer: audience pains, solutions, pricing and bonuses."}],
+ ['Mirabad International School','sch','25.6K',{uz:"Xususiy maktab, 0–11-sinflar. Kontent va marketing.",ru:'Частная школа, 0–11 классы. Контент и маркетинг.',en:'Private school, grades 0–11. Content and marketing.'}],
+ ['Inspiring Education','sch','11.4K',{uz:"Prezident maktablariga tayyorlov. Kontent va marketing.",ru:'Подготовка в Президентские школы. Контент и маркетинг.',en:'Presidential school prep. Content and marketing.'}],
+ ['Shopulatov Math School','mat','101K',{uz:"15 yillik tajriba, 5 000+ shogird. Brendbook, sotuv skriptlari, Reels ssenariylari, montaj va operatorlik standartlari, dizayn: to'liq tayyor tizim.",ru:'15 лет опыта, 5 000+ учеников. Брендбук, скрипты продаж, сценарии Reels, стандарты монтажа и съёмки, дизайн: готовая система.',en:'15 years, 5,000+ students. Brand book, sales scripts, Reels scripts, editing and filming standards, design: a complete system.'}],
+ ['Ziyo Nur Education','mat','469K',{uz:"Milliy sertifikat va attestatsiya. Auditoriya tadqiqoti (CustDev), shaxsiy brend kontent rejasi, zapusk va progrev ssenariylari, Stories shablonlari.",ru:'Нацсертификат и аттестация. CustDev, контент-план личного бренда, сценарии запуска и прогрева, шаблоны Stories.',en:'National certificate and attestation. CustDev, personal-brand content plan, launch and warm-up scripts, Stories templates.'}],
+ ['Xmath','mat','6.4K',{uz:"Milliy sertifikatga onlayn tayyorlov. Instagram va Telegramni noldan o'stirish: Reels strategiyasi va kontent.",ru:'Онлайн-подготовка к нацсертификату. Рост Instagram и Telegram с нуля: Reels-стратегия и контент.',en:'Online national-certificate prep. Growing Instagram and Telegram from zero: Reels strategy and content.'},{uz:"2 oyda 0 → 6 000+ obunachi, 500 000 qamrov",ru:'0 → 6 000+ за 2 месяца, 500 000 охвата',en:'0 → 6,000+ in 2 months, 500,000 reach'}],
+ ['Matematika by Leti','mat','55.1K',{uz:"Onlayn matematika platformasi. Reels, YouTube va Telegram uchun shablonlar va postlar.",ru:'Онлайн-платформа по математике. Шаблоны и посты для Reels, YouTube и Telegram.',en:'Online maths platform. Templates and posts for Reels, YouTube and Telegram.'}],
+ ['Nasiba Abdullayeva','mat','71.3K',{uz:"Ona tili va adabiyot. Milliy sertifikat va attestatsiya mavzusida kontent reja va kreativlar.",ru:'Родной язык и литература. Контент-план и креативы по нацсертификату и аттестации.',en:'Uzbek language and literature. Content plan and creatives on certificates and attestation.'}],
+ ['Matematika Pro (Fayziyev)','mat','20.5K',{uz:"Attestatsiya va milliy sertifikat. Logo va brendbook brifi, kontent.",ru:'Аттестация и нацсертификат. Бриф логотипа и брендбука, контент.',en:'Attestation and national certificate. Logo and brand-book brief, content.'}],
+ ['HD Education','mat','20.3K',{uz:"Matematika, 2 500+ shogird. Kontent va marketing.",ru:'Математика, 2 500+ учеников. Контент и маркетинг.',en:'Maths, 2,500+ students. Content and marketing.'}],
+ ['Abror','mat','',{uz:"Matematika o'qituvchisi. Shaxsiy brend kontent rejasi, o'qituvchilarni Telegramga yo'naltirish.",ru:'Учитель математики. Контент-план личного бренда, переход аудитории в Telegram.',en:'Maths teacher. Personal-brand content plan, moving the audience to Telegram.'}],
+ ['Marstiff · Jamals Academy','sat','18.1K',{uz:"SAT o'quv markazi. Instagram, Telegram va YouTube kontenti, target reklama, kreativlar va oylik hisobot.",ru:'SAT-центр. Контент для Instagram, Telegram и YouTube, таргет, креативы, ежемесячный отчёт.',en:'SAT centre. Instagram, Telegram and YouTube content, targeted ads, creatives and monthly reports.'}],
+ ['SAT room','sat','',{uz:"Onlayn SAT tayyorlov. Instagram kontent reja, Facebook reklama, mahsulot va offerlar paketi.",ru:'Онлайн-подготовка к SAT. Контент-план Instagram, реклама в Facebook, продукт и пакет офферов.',en:'Online SAT prep. Instagram content plan, Facebook ads, product and offer package.'}],
+ ['Easy SAT','sat','4.7K',{uz:"SAT tayyorlov. Kontent va marketing.",ru:'Подготовка к SAT. Контент и маркетинг.',en:'SAT prep. Content and marketing.'}],
+ ['Sirius · Rumis Academy','sat','1.6K',{uz:"IELTS, SAT, CDI mock. Kontent kalendar.",ru:'IELTS, SAT, CDI mock. Контент-календарь.',en:'IELTS, SAT, CDI mock. Content calendar.'}],
+ ['Visa with Janet','sat','23.9K',{uz:"Singapur, Malayziya, Bali: talaba vizasi. Kontent reja va Reels ssenariylari: viza xatolari, davlat tanlash.",ru:'Сингапур, Малайзия, Бали: студенческие визы. Контент-план и сценарии Reels: ошибки с визой, выбор страны.',en:'Singapore, Malaysia, Bali student visas. Content plan and Reels scripts: visa mistakes, choosing a country.'}],
+ ["Hayat Ta'lim",'sat','3.9K',{uz:"Arab tili, 2 000+ o'quvchi. Kontent va marketing.",ru:'Арабский язык, 2 000+ учеников. Контент и маркетинг.',en:'Arabic language, 2,000+ students. Content and marketing.'}],
+ ['Dubaydan ilk ish','oth','',{uz:"Dubayda ish boshlash kursi. Auditoriya tahlili, mahsulot konsepsiyasi, Telegram progrev, prezentatsiya.",ru:'Курс о работе в Дубае. Анализ аудитории, концепция продукта, прогрев в Telegram, презентация.',en:'Course on starting work in Dubai. Audience analysis, product concept, Telegram warm-up, presentation.'}],
+ ['Umnaya Lavka','oth','',{uz:"Kitob do'koni. Kontent strategiya, sovg'a mavzusidagi hooklar va Instagram sotuv voronkasi.",ru:'Книжный магазин. Контент-стратегия, хуки «книга в подарок» и воронка продаж в Instagram.',en:'Bookshop. Content strategy, gift-themed hooks and an Instagram sales funnel.'}],
+];
+let pcat='all';
+const drawProj=()=>{document.getElementById('pf').innerHTML=Object.keys(CAT).map(k=>`<button data-c="${k}" aria-pressed="${k===pcat}">${esc(t(CAT[k]))} <span class="mono">${k==='all'?P.length:P.filter(p=>p[1]===k).length}</span></button>`).join('');
+ document.getElementById('pg').innerHTML=P.filter(p=>pcat==='all'||p[1]===pcat).map(p=>`<div class="pc"><div class="top"><h3>${esc(p[0])}</h3>${p[2]?`<span class="f">${esc(p[2])}</span>`:''}</div><span class="c">${esc(t(CAT[p[1]]))}</span><p>${esc(t(p[3]))}</p>${p[4]?`<div class="r">${esc(t(p[4]))}</div>`:''}</div>`).join('');};
+document.getElementById('pf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pcat=b.dataset.c;drawProj();});
+
+const LANGS=['uz','ru','en'];
+const setLang=l=>{document.documentElement.lang=l;try{localStorage.setItem('cv-lang',l)}catch(e){}LANGS.forEach(k=>document.getElementById('b-'+k).setAttribute('aria-pressed',k===l));drawFun();drawProj();drawMods();drawChat();drawSk();draw();};
+LANGS.forEach(k=>{document.getElementById('b-'+k).onclick=()=>setLang(k);});
+let saved='uz';try{saved=localStorage.getItem('cv-lang')||'uz'}catch(e){}
+setLang(LANGS.includes(saved)?saved:'uz');
+}
+</script>
+
+</body>
+</html>
